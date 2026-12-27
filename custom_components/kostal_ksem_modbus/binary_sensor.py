@@ -15,7 +15,7 @@ from .entity import KsemEntity
 PARALLEL_UPDATES = 0
 
 # KOSTAL calls the register "Curtailment active" but does not document its values.
-# On a real device it was permanently set, even while importing from the grid.
+# On a real device it was permanently set although no power limit was active.
 CURTAILMENT = BinarySensorEntityDescription(
     key="curtailment_active",
     translation_key="curtailment_active",

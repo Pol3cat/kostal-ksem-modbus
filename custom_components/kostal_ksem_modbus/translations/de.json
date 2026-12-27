@@ -42,7 +42,7 @@
   "entity": {
     "binary_sensor": {
       "curtailment_active": {
-        "name": "Einspeisebegrenzung (KSEM-Status)"
+        "name": "Curtailment-Status (ungeklärt)"
       }
     },
     "sensor": {

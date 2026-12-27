@@ -1,3 +1,5 @@
+<img src="custom_components/kostal_ksem_modbus/brand/icon@2x.png" alt="Symbol der Integration" width="96">
+
 # KOSTAL Smart Energy Meter (Modbus) für Home Assistant
 
 [![Marketplace: Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
@@ -66,12 +68,12 @@ Von 63 Entitäten sind 24 von Anfang an aktiv. Die übrigen lassen sich auf der 
 | Netz | Netzleistung, Bezug, Einspeisung, Frequenz, Leistungsfaktor | Blind- und Scheinleistung |
 | Zähler | Energie Bezug und Einspeisung | Energie je Phase |
 | Je Phase | Netzleistung, Spannung, Strom | Bezug, Einspeisung, Blind- und Scheinleistung, Leistungsfaktor |
-| Energiefluss | Hausverbrauch (gesamt, aus PV, Batterie und Netz), PV-Leistung DC, Wechselrichter AC, Batterieleistung, Batterie-Ladestand | Netzleistung Energiemanager, Wechselrichter-Regelvorgabe, Einspeisebegrenzung (KSEM-Status) |
+| Energiefluss | Hausverbrauch (gesamt, aus PV, Batterie und Netz), PV-Leistung DC, Wechselrichter AC, Batterieleistung, Batterie-Ladestand | Netzleistung Energiemanager, Wechselrichter-Regelvorgabe, Curtailment-Status (ungeklärt) |
 | Wallbox | – | Ladeleistung (gesamt, aus PV, Batterie und Netz), Lademodus |
 
-**Vorzeichen:** Die Netzleistung ist Bezug minus Einspeisung. Positiv bedeutet Bezug, negativ Einspeisung. Für die Batterieleistung nennt KOSTAL kein Vorzeichen; vergleiche sie einmal mit der Anzeige des Wechselrichters.
+**Vorzeichen:** Die Netzleistung ist Bezug minus Einspeisung. Positiv bedeutet Bezug, negativ Einspeisung. Bei der Batterieleistung bedeutet positiv Entladen, abgeglichen mit der KSEM-Oberfläche. Laden sollte demnach negativ sein, ist aber noch nicht geprüft.
 
-**Einspeisebegrenzung (KSEM-Status):** KOSTAL nennt dieses Register „Curtailment active“, erklärt die Werte aber nicht. Am Testgerät stand es dauerhaft auf „an“, auch bei Netzbezug. Es zeigt also nicht zuverlässig, ob gerade abgeregelt wird, und eignet sich nicht für Automationen.
+**Curtailment-Status (ungeklärt):** KOSTAL nennt dieses Register „Curtailment active“, erklärt die Werte aber nicht. Am Testgerät stand es dauerhaft auf „an“, obwohl laut KSEM-Oberfläche keine Leistungsbegrenzung aktiv war. Der Sensor eignet sich deshalb nicht für Automationen.
 
 **Wallbox:** Die Werte betreffen nur Wallboxen, die der KSEM selbst verwaltet.
 
