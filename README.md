@@ -1,6 +1,6 @@
 # KOSTAL Smart Energy Meter (Modbus) für Home Assistant
 
-[![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Marketplace: Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Validate](https://github.com/Pol3cat/kostal-ksem-modbus/actions/workflows/validate.yml/badge.svg)](https://github.com/Pol3cat/kostal-ksem-modbus/actions/workflows/validate.yml)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
 
@@ -20,18 +20,26 @@ Entwickelt für den KSEM G2. Die zugrunde liegende KOSTAL-Beschreibung gilt auch
 
 ## Installation
 
-### Mit HACS
+### Mit dem Marketplace (Home Assistant 2026.11 und neuer)
 
-[![Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pol3cat&repository=kostal-ksem-modbus&category=integration)
+[![Repository im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Pol3cat&repository=kostal-ksem-modbus&category=integration)
 
 Oder von Hand:
 
-1. In HACS das Drei-Punkte-Menü öffnen und **Benutzerdefinierte Repositories** wählen.
-2. `https://github.com/Pol3cat/kostal-ksem-modbus` eintragen, Typ **Integration**.
-3. „KOSTAL Smart Energy Meter (Modbus)“ herunterladen.
+1. **Einstellungen > Marketplace** öffnen und oben rechts **Aus Link hinzufügen** wählen.
+2. `Pol3cat/kostal-ksem-modbus` eintragen und hinzufügen. Falls nötig, vorher GitHub verbinden und als Typ **Integration** wählen.
+3. Die Seite des Repositorys öffnen und **Installieren** wählen.
 4. Home Assistant neu starten.
 
-### Ohne HACS
+Der Marketplace ersetzt HACS seit Home Assistant 2026.11.
+
+### Mit HACS (Home Assistant 2026.10 und älter)
+
+1. In HACS das Drei-Punkte-Menü öffnen und **Benutzerdefinierte Repositories** wählen.
+2. `https://github.com/Pol3cat/kostal-ksem-modbus` eintragen, Typ **Integration**.
+3. „KOSTAL Smart Energy Meter (Modbus)“ herunterladen und Home Assistant neu starten.
+
+### Von Hand
 
 Den Ordner `custom_components/kostal_ksem_modbus` nach `/config/custom_components/` kopieren und Home Assistant neu starten.
 
