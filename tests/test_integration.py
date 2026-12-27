@@ -52,7 +52,6 @@ async def test_values(hass, ksem):
     }
     for key, value in expect.items():
         assert float(state(hass, entry, key).state) == value, key
-    assert state(hass, entry, "curtailment_active", "binary_sensor").state == "on"
     assert state(hass, entry, "active_power_l1").name == "KSEM Netzleistung L1"
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     on = [e for e in entities if not e.disabled_by]
@@ -73,6 +72,7 @@ async def test_all_entities_enabled(hass, ksem, caplog):
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     assert state(hass, entry, "charge_mode").state == "solar_plus"
+    assert state(hass, entry, "curtailment_active", "binary_sensor").state == "on"
     for e in er.async_entries_for_config_entry(reg, entry.entry_id):
         assert hass.states.get(e.entity_id).state not in ("unknown", "unavailable")
     assert not [r for r in caplog.records if r.levelname in ("ERROR",)]

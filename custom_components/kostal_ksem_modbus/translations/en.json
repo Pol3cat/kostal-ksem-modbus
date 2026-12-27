@@ -42,7 +42,7 @@
   "entity": {
     "binary_sensor": {
       "curtailment_active": {
-        "name": "Curtailment active"
+        "name": "Feed-in limitation (KSEM status)"
       }
     },
     "sensor": {

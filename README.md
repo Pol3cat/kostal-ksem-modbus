@@ -8,7 +8,7 @@ Liest den KOSTAL Smart Energy Meter (KSEM) lokal über Modbus TCP aus, ohne Clou
 
 *English: Local, read-only Home Assistant integration for the KOSTAL Smart Energy Meter via Modbus TCP. The user interface is available in English and German.*
 
-> **Status:** Version 0.1.0 wurde bisher nur gegen einen simulierten KSEM getestet. Rückmeldungen von echten Geräten sind als [Issue](https://github.com/Pol3cat/kostal-ksem-modbus/issues) willkommen.
+> **Status:** Läuft seit Dezember 2026 an einem echten KSEM G2 mit zwei KOSTAL-Wechselrichtern und Batterie. Die Wallbox-Werte sind noch nicht an einem echten Gerät geprüft. Rückmeldungen sind als [Issue](https://github.com/Pol3cat/kostal-ksem-modbus/issues) willkommen.
 
 ## Voraussetzungen
 
@@ -59,17 +59,19 @@ Das Abfrageintervall lässt sich danach in den Optionen der Integration ändern:
 
 ## Werte
 
-Von 63 Entitäten sind 25 von Anfang an aktiv. Die übrigen lassen sich auf der Geräteseite einzeln aktivieren.
+Von 63 Entitäten sind 24 von Anfang an aktiv. Die übrigen lassen sich auf der Geräteseite einzeln aktivieren.
 
 | Bereich | Aktiv | Zuschaltbar |
 |---|---|---|
 | Netz | Netzleistung, Bezug, Einspeisung, Frequenz, Leistungsfaktor | Blind- und Scheinleistung |
 | Zähler | Energie Bezug und Einspeisung | Energie je Phase |
 | Je Phase | Netzleistung, Spannung, Strom | Bezug, Einspeisung, Blind- und Scheinleistung, Leistungsfaktor |
-| Energiefluss | Hausverbrauch (gesamt, aus PV, Batterie und Netz), PV-Leistung DC, Wechselrichter AC, Batterieleistung, Batterie-Ladestand, Abregelung aktiv | Netzleistung Energiemanager, Wechselrichter-Regelvorgabe |
+| Energiefluss | Hausverbrauch (gesamt, aus PV, Batterie und Netz), PV-Leistung DC, Wechselrichter AC, Batterieleistung, Batterie-Ladestand | Netzleistung Energiemanager, Wechselrichter-Regelvorgabe, Einspeisebegrenzung (KSEM-Status) |
 | Wallbox | – | Ladeleistung (gesamt, aus PV, Batterie und Netz), Lademodus |
 
 **Vorzeichen:** Die Netzleistung ist Bezug minus Einspeisung. Positiv bedeutet Bezug, negativ Einspeisung. Für die Batterieleistung nennt KOSTAL kein Vorzeichen; vergleiche sie einmal mit der Anzeige des Wechselrichters.
+
+**Einspeisebegrenzung (KSEM-Status):** KOSTAL nennt dieses Register „Curtailment active“, erklärt die Werte aber nicht. Am Testgerät stand es dauerhaft auf „an“, auch bei Netzbezug. Es zeigt also nicht zuverlässig, ob gerade abgeregelt wird, und eignet sich nicht für Automationen.
 
 **Wallbox:** Die Werte betreffen nur Wallboxen, die der KSEM selbst verwaltet.
 
