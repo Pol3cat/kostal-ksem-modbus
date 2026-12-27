@@ -29,7 +29,8 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up binary sensors."""
-    async_add_entities([KsemBinarySensor(entry.runtime_data, CURTAILMENT)])
+    if CURTAILMENT.key in entry.runtime_data.data:
+        async_add_entities([KsemBinarySensor(entry.runtime_data, CURTAILMENT)])
 
 
 class KsemBinarySensor(KsemEntity, BinarySensorEntity):
@@ -38,5 +39,5 @@ class KsemBinarySensor(KsemEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool | None:
         """Return True for any non-zero register value."""
-        value = self.coordinator.data.get(self.entity_description.key)
+        value = self.coordinator.data.get(self._key)
         return None if value is None else bool(value)

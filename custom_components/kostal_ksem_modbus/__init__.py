@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntry
 
+from .const import DOMAIN
 from .coordinator import KsemConfigEntry, KsemCoordinator
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
@@ -28,3 +30,14 @@ async def async_unload_entry(hass: HomeAssistant, entry: KsemConfigEntry) -> boo
     if unloaded := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         await entry.runtime_data.client.close()
     return unloaded
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: KsemConfigEntry, device: DeviceEntry
+) -> bool:
+    """Allow removing equipment that is no longer configured in the KSEM."""
+    present = {(DOMAIN, entry.entry_id)} | {
+        (DOMAIN, f"{entry.entry_id}_{item.key}")
+        for item in entry.runtime_data.equipment
+    }
+    return not device.identifiers & present

@@ -53,6 +53,11 @@ class FakeKsem:
         for i in range(16):
             self.regs[addr + i] = int.from_bytes(raw[i * 2 : i * 2 + 2], "big")
 
+    def short(self, addr, text):
+        raw = text.encode().ljust(8, b"\0")
+        for i in range(4):
+            self.regs[addr + i] = int.from_bytes(raw[i * 2 : i * 2 + 2], "big")
+
     async def start(self):
         self.server = await asyncio.start_server(self._serve, "127.0.0.1", self.port)
         self.port = self.server.sockets[0].getsockname()[1]

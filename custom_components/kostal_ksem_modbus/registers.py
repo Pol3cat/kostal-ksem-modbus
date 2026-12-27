@@ -62,6 +62,10 @@ def _energy(base: int, suffix: str) -> list[Register]:
     return [
         Register(f"active_energy_import{suffix}", base, 4, 0.0001),
         Register(f"active_energy_export{suffix}", base + 4, 4, 0.0001),
+        Register(f"reactive_energy_import{suffix}", base + 8, 4, 0.0001),
+        Register(f"reactive_energy_export{suffix}", base + 12, 4, 0.0001),
+        Register(f"apparent_energy_import{suffix}", base + 32, 4, 0.0001),
+        Register(f"apparent_energy_export{suffix}", base + 36, 4, 0.0001),
     ]
 
 
@@ -130,3 +134,52 @@ def build_blocks(registers: list[Register]) -> list[Block]:
 
 FAST_BLOCKS = build_blocks(INSTANT + ENERGY_FLOW)
 SLOW_BLOCKS = build_blocks(ENERGY)
+
+# Optional equipment. Addresses are offsets to the start of the equipment's area.
+GROUP_COUNT = 61312
+GROUP_BASE = 59392
+GROUP_MAX = 48
+SENSOR_COUNT = 65280
+SENSOR_BASE = 61440
+SENSOR_MAX = 96
+SUBMETER_SIZE = 40
+WALLBOX_BASE = 49152
+WALLBOX_SIZE = 130
+WALLBOX_MAX = 78
+
+
+_SUBMETER: list[Register] = [
+    Register("sub_energy_import", 9, 4, 0.001),
+    Register("sub_energy_export", 13, 4, 0.001),
+    Register("sub_apparent_energy_import", 17, 4, 0.001),
+    Register("sub_apparent_energy_export", 21, 4, 0.001),
+    Register("sub_power_import", 25, 2, 0.001, is_power=True),
+    Register("sub_power_export", 27, 2, 0.001, is_power=True),
+    Register("sub_apparent_power_import", 29, 2, 0.001, is_power=True),
+    Register("sub_apparent_power_export", 31, 2, 0.001, is_power=True),
+    Register("sub_current", 33, 2, 0.001),
+    Register("sub_power_factor", 37, 2, 0.001, signed=True),
+    Register("sub_class", 39, 1),
+]
+
+EQUIPMENT_REGISTERS: dict[str, list[Register]] = {
+    "group": _SUBMETER,
+    "sensor": [*_SUBMETER, Register("sub_voltage", 35, 2, 0.001)],
+    "wallbox": [
+        Register("wb_status", 48, 1),
+        Register("wb_error_code", 50, 4),
+        Register("wb_max_current", 64, 2, 0.001),
+        Register("wb_current_l1", 66, 2, 0.001),
+        Register("wb_current_l2", 68, 2, 0.001),
+        Register("wb_current_l3", 70, 2, 0.001),
+        Register("wb_current_limit_l1", 72, 2, 0.001),
+        Register("wb_current_limit_l2", 74, 2, 0.001),
+        Register("wb_current_limit_l3", 76, 2, 0.001),
+        Register("wb_power", 94, 4, 0.001, is_power=True),
+        Register("wb_session_energy", 102, 4, 0.000001),
+        Register("wb_session_duration", 106, 4),
+    ],
+}
+EQUIPMENT_BLOCKS = {
+    kind: build_blocks(registers) for kind, registers in EQUIPMENT_REGISTERS.items()
+}

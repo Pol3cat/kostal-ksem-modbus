@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.2.0
+
+- Erkennt Wallboxen, Gruppen und zusätzliche Stromsensoren und legt sie als eigene Geräte an (bisher nur simuliert getestet).
+- Neu: Blind- und Scheinenergie, gesamt und je Phase.
+- Entitäten werden nur noch für Werte angelegt, die der KSEM wirklich liefert.
+- README auch auf Englisch.
+
 ## 0.1.2
 
 - Eigenes Symbol für die Integration (ab Home Assistant 2026.3 sichtbar).

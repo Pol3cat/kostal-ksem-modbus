@@ -6,7 +6,15 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 
-from .coordinator import KsemConfigEntry
+from .coordinator import KsemConfigEntry, KsemCoordinator
+
+
+def _anonymous(coordinator: KsemCoordinator, key: str) -> str:
+    """Replace the wallbox serial number in a key by the wallbox number."""
+    for item in coordinator.equipment:
+        if key.startswith(f"{item.key}_"):
+            return f"{item.kind}{item.number}_{key.removeprefix(f'{item.key}_')}"
+    return key
 
 
 async def async_get_config_entry_diagnostics(
@@ -19,6 +27,20 @@ async def async_get_config_entry_diagnostics(
         "firmware": coordinator.identity.firmware,
         "options": dict(entry.options),
         "last_update_success": coordinator.last_update_success,
+        "equipment": [
+            {
+                "kind": item.kind,
+                "number": item.number,
+                "address": item.base,
+                "phase": item.phase,
+                "model": item.model,
+                "manufacturer": item.manufacturer,
+            }
+            for item in coordinator.equipment
+        ],
         "unsupported_blocks": sorted(coordinator.unsupported),
-        "values": coordinator.data,
+        "values": {
+            _anonymous(coordinator, key): value
+            for key, value in coordinator.data.items()
+        },
     }

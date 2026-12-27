@@ -8,9 +8,11 @@
 
 Liest den KOSTAL Smart Energy Meter (KSEM) lokal über Modbus TCP aus, ohne Cloud und ohne YAML. Die Integration liest nur und schreibt nichts ins Gerät.
 
-*English: Local, read-only Home Assistant integration for the KOSTAL Smart Energy Meter via Modbus TCP. The user interface is available in English and German.*
+🇬🇧 [English version](README.en.md)
 
-> **Status:** Läuft seit Dezember 2026 an einem echten KSEM G2 mit zwei KOSTAL-Wechselrichtern und Batterie. Die Wallbox-Werte sind noch nicht an einem echten Gerät geprüft. Rückmeldungen sind als [Issue](https://github.com/Pol3cat/kostal-ksem-modbus/issues) willkommen.
+Die Integration erkennt selbst, was an deinem KSEM vorhanden ist, und legt nur dafür Entitäten an: vom reinen Zähler bis zur Anlage mit Wechselrichtern, Batterie, Wallboxen und zusätzlichen Stromsensoren.
+
+> **Status:** Zähler, Wechselrichter und Batterie sind an einem echten KSEM G2 geprüft. **Wallboxen, Gruppen und zusätzliche Stromsensoren** sind nach der KOSTAL-Beschreibung gebaut, aber bisher nur simuliert getestet. Rückmeldungen dazu sind als [Issue](https://github.com/Pol3cat/kostal-ksem-modbus/issues) willkommen.
 
 ## Voraussetzungen
 
@@ -61,17 +63,27 @@ Das Abfrageintervall lässt sich danach in den Optionen der Integration ändern:
 
 ## Werte
 
-Von 63 Entitäten sind 24 von Anfang an aktiv. Die übrigen lassen sich auf der Geräteseite einzeln aktivieren.
+Der KSEM selbst hat bis zu 79 Entitäten, von denen 24 von Anfang an aktiv sind. Die übrigen lassen sich auf der Geräteseite einzeln aktivieren. Was dein KSEM nicht liefert, wird gar nicht erst angelegt.
 
 | Bereich | Aktiv | Zuschaltbar |
 |---|---|---|
 | Netz | Netzleistung, Bezug, Einspeisung, Frequenz, Leistungsfaktor | Blind- und Scheinleistung |
-| Zähler | Energie Bezug und Einspeisung | Energie je Phase |
+| Zähler | Energie Bezug und Einspeisung | Energie je Phase, Blind- und Scheinenergie |
 | Je Phase | Netzleistung, Spannung, Strom | Bezug, Einspeisung, Blind- und Scheinleistung, Leistungsfaktor |
 | Energiefluss | Hausverbrauch (gesamt, aus PV, Batterie und Netz), PV-Leistung DC, Wechselrichter AC, Batterieleistung, Batterie-Ladestand | Netzleistung Energiemanager, Wechselrichter-Regelvorgabe, Curtailment-Status (ungeklärt) |
-| Wallbox | – | Ladeleistung (gesamt, aus PV, Batterie und Netz), Lademodus |
+| Wallboxen zusammen | – | Ladeleistung (gesamt, aus PV, Batterie und Netz), Lademodus |
 
-**Vorzeichen:** Die Netzleistung ist Bezug minus Einspeisung. Positiv bedeutet Bezug, negativ Einspeisung. Bei der Batterieleistung bedeutet positiv Entladen, abgeglichen mit der KSEM-Oberfläche. Laden sollte demnach negativ sein, ist aber noch nicht geprüft.
+### Zusätzliche Geräte
+
+Diese erscheinen als eigene Geräte unter dem KSEM, sobald sie dort eingerichtet sind. Nach Änderungen im KSEM wird alle 15 Minuten neu gesucht; sofort geht es mit **Neu laden** im Menü der Integration.
+
+| Gerät | Aktiv | Zuschaltbar |
+|---|---|---|
+| Wallbox (jede einzeln) | Status, Ladeleistung, geladene Energie, Ladedauer, Ladestrom je Phase | Maximaler Ladestrom, Ladestrom-Grenzen, Fehlercode |
+| Gruppe (bis zu 48) | Leistung, Energie, Strom | Scheinleistung, Scheinenergie, Leistungsfaktor, Art |
+| Stromsensor (bis zu 96) | wie Gruppe, dazu Spannung | wie Gruppe |
+
+**Vorzeichen:** Die Netzleistung ist Bezug minus Einspeisung. Positiv bedeutet Bezug, negativ Einspeisung. Bei der Batterieleistung bedeutet positiv Entladen, negativ Laden (an einem echten Gerät geprüft).
 
 **Curtailment-Status (ungeklärt):** KOSTAL nennt dieses Register „Curtailment active“, erklärt die Werte aber nicht. Am Testgerät stand es dauerhaft auf „an“, obwohl laut KSEM-Oberfläche keine Leistungsbegrenzung aktiv war. Der Sensor eignet sich deshalb nicht für Automationen.
 
@@ -87,7 +99,9 @@ Von 63 Entitäten sind 24 von Anfang an aktiv. Die übrigen lassen sich auf der 
 |---|---|
 | „Keine Verbindung“ | IP-Adresse prüfen und **TCP Slave** im KSEM aktivieren. Ist Modbus-TLS eingeschaltet, nutzt der KSEM Port 802; das unterstützt die Integration nicht. |
 | „Das Gerät antwortet, liefert aber keine KSEM-Messwerte“ | Unit-ID prüfen |
-| Einzelne Werte „nicht verfügbar“ | Der KSEM liefert diesen Registerbereich nicht. Die Integration versucht es alle 15 Minuten erneut. |
+| Erwartete Werte fehlen | Der KSEM liefert diesen Registerbereich nicht. Die Integration versucht es alle 15 Minuten erneut und ergänzt die Entitäten dann selbst. |
+| Abfragen dauern lange | Bei vielen Gruppen und Sensoren das Abfrageintervall erhöhen. |
+| Entferntes Gerät wird noch angezeigt | Auf der Geräteseite **Löschen** wählen. |
 | Einzelne Leistung „unbekannt“ | Der KSEM meldete einen unmöglichen Wert über 1 MW, der verworfen wurde. |
 
 Für ein Issue bitte die Diagnosedaten anhängen (Menü der Integration, **Diagnose herunterladen**). IP-Adresse und Seriennummer sind darin nicht enthalten, Messwerte und Zählerstände schon.
@@ -99,9 +113,12 @@ Gelesen wird ausschließlich mit Funktionscode 0x03. Zusätzliche Python-Pakete 
 | Register | Inhalt |
 |---|---|
 | 0–145 | Momentanwerte |
-| 512–759 | Energiezähler |
+| 512–791 | Energiezähler |
 | 8192–8249 | Gerätedaten |
-| 40972–41012 | Energiefluss und Wallbox |
+| 40972–41012 | Energiefluss und Wallboxen zusammen |
+| 49152–59391 | Wallboxen einzeln |
+| 59392–61312 | Gruppen |
+| 61440–65280 | Stromsensoren |
 
 Quelle: [KOSTAL-Schnittstellenbeschreibung MODBUS (PDF)](https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA_KOSTAL_Interface_KSEM_DE.pdf), Softwarestand 2.6.0.
 

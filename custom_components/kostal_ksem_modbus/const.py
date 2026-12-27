@@ -15,5 +15,7 @@ MAX_SCAN_INTERVAL = 300
 ENERGY_INTERVAL = 30
 # Register blocks the device rejected are tried again after this many seconds.
 UNSUPPORTED_RETRY = 900
+# Groups, sensors and wallboxes are searched again after this many seconds.
+DISCOVERY_INTERVAL = 900
 # Larger power values are treated as invalid (the KSEM measures up to 63 A directly).
 MAX_PLAUSIBLE_POWER = 1_000_000

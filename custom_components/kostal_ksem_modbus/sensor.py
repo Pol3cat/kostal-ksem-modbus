@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
@@ -10,13 +12,16 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import (
     PERCENTAGE,
+    EntityCategory,
     UnitOfApparentPower,
     UnitOfElectricCurrent,
     UnitOfElectricPotential,
     UnitOfEnergy,
     UnitOfFrequency,
     UnitOfPower,
+    UnitOfReactiveEnergy,
     UnitOfReactivePower,
+    UnitOfTime,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -34,6 +39,31 @@ CHARGE_MODES = {
     4: "solar_plus",
 }
 
+# 0 means unknown and is left out: Home Assistant has its own state for that.
+SUBMETER_CLASSES = {1: "consumer", 2: "producer", 3: "hybrid"}
+
+WALLBOX_STATES = {
+    1: "no_vehicle",
+    2: "finished_released",
+    3: "finished_not_released",
+    10: "charging",
+    11: "probing",
+    12: "paused_by_control",
+    13: "paused_externally",
+    14: "paused_manually",
+    15: "waiting_to_charge",
+    16: "waiting_to_probe",
+    17: "locked",
+    20: "evse_error",
+    21: "communication_error",
+    22: "control_error",
+    23: "paused",
+    24: "error",
+}
+
+KILO_VOLT_AMPERE_HOUR = "kVAh"  # Home Assistant has no constant for it
+ENERGY_KINDS = ("energy", "reactive_energy", "apparent_energy")
+
 # device class, unit, display precision
 KINDS = {
     "power": (SensorDeviceClass.POWER, UnitOfPower.WATT, 0),
@@ -49,6 +79,13 @@ KINDS = {
     "factor": (SensorDeviceClass.POWER_FACTOR, None, 2),
     "battery": (SensorDeviceClass.BATTERY, PERCENTAGE, 0),
     "energy": (SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, 1),
+    "reactive_energy": (
+        SensorDeviceClass.REACTIVE_ENERGY,
+        UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR,
+        1,
+    ),
+    "apparent_energy": (None, KILO_VOLT_AMPERE_HOUR, 1),
+    "duration": (SensorDeviceClass.DURATION, UnitOfTime.SECONDS, 0),
 }
 
 
@@ -65,7 +102,7 @@ def _sensor(
         suggested_display_precision=precision,
         state_class=(
             SensorStateClass.TOTAL_INCREASING
-            if kind == "energy"
+            if kind in ENERGY_KINDS
             else SensorStateClass.MEASUREMENT
         ),
         entity_registry_enabled_default=enabled,
@@ -85,6 +122,10 @@ SENSORS: list[SensorEntityDescription] = [
     _sensor("reactive_power_export", "reactive", False),
     _sensor("apparent_power_import", "apparent", False),
     _sensor("apparent_power_export", "apparent", False),
+    _sensor("reactive_energy_import", "reactive_energy", False),
+    _sensor("reactive_energy_export", "reactive_energy", False),
+    _sensor("apparent_energy_import", "apparent_energy", False),
+    _sensor("apparent_energy_export", "apparent_energy", False),
     # Calculated by the energy manager in the KSEM
     _sensor("flow_home_power", "power"),
     _sensor("flow_pv_power", "power"),
@@ -115,15 +156,78 @@ for _number in (1, 2, 3):
         _sensor("power_factor", "factor", False, _number),
         _sensor("active_energy_import", "energy", False, _number),
         _sensor("active_energy_export", "energy", False, _number),
+        _sensor("reactive_energy_import", "reactive_energy", False, _number),
+        _sensor("reactive_energy_export", "reactive_energy", False, _number),
+        _sensor("apparent_energy_import", "apparent_energy", False, _number),
+        _sensor("apparent_energy_export", "apparent_energy", False, _number),
     ]
 
-CHARGE_MODE = SensorEntityDescription(
-    key="charge_mode",
-    translation_key="charge_mode",
-    device_class=SensorDeviceClass.ENUM,
-    options=list(CHARGE_MODES.values()),
-    entity_registry_enabled_default=False,
-)
+
+@dataclass(frozen=True, kw_only=True)
+class KsemEnumDescription(SensorEntityDescription):
+    """A register whose numbers stand for named states."""
+
+    states: dict[int, str]
+
+
+def _enum(
+    key: str,
+    states: dict[int, str],
+    enabled: bool = True,
+    category: EntityCategory | None = None,
+) -> KsemEnumDescription:
+    return KsemEnumDescription(
+        key=key,
+        translation_key=key,
+        device_class=SensorDeviceClass.ENUM,
+        options=list(states.values()),
+        states=states,
+        entity_category=category,
+        entity_registry_enabled_default=enabled,
+    )
+
+
+CHARGE_MODE = _enum("charge_mode", CHARGE_MODES, False)
+
+SUBMETER_SENSORS: list[SensorEntityDescription] = [
+    _sensor("sub_power_import", "power"),
+    _sensor("sub_power_export", "power"),
+    _sensor("sub_energy_import", "energy"),
+    _sensor("sub_energy_export", "energy"),
+    _sensor("sub_current", "current"),
+    _sensor("sub_voltage", "voltage"),
+    _sensor("sub_power_factor", "factor", False),
+    _sensor("sub_apparent_power_import", "apparent", False),
+    _sensor("sub_apparent_power_export", "apparent", False),
+    _sensor("sub_apparent_energy_import", "apparent_energy", False),
+    _sensor("sub_apparent_energy_export", "apparent_energy", False),
+    _enum("sub_class", SUBMETER_CLASSES, False, EntityCategory.DIAGNOSTIC),
+]
+
+WALLBOX_SENSORS: list[SensorEntityDescription] = [
+    _enum("wb_status", WALLBOX_STATES),
+    _sensor("wb_power", "power"),
+    _sensor("wb_session_energy", "energy"),
+    _sensor("wb_session_duration", "duration"),
+    _sensor("wb_max_current", "current", False),
+    SensorEntityDescription(
+        key="wb_error_code",
+        translation_key="wb_error_code",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+]
+for _number in (1, 2, 3):
+    WALLBOX_SENSORS += [
+        _sensor("wb_current", "current", phase=_number),
+        _sensor("wb_current_limit", "current", False, _number),
+    ]
+
+EQUIPMENT_SENSORS = {
+    "group": SUBMETER_SENSORS,
+    "sensor": SUBMETER_SENSORS,
+    "wallbox": WALLBOX_SENSORS,
+}
 
 
 async def async_setup_entry(
@@ -131,29 +235,25 @@ async def async_setup_entry(
     entry: KsemConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up sensors."""
+    """Set up sensors for everything this KSEM provides."""
     coordinator: KsemCoordinator = entry.runtime_data
+    wanted = [(description, None) for description in [*SENSORS, CHARGE_MODE]]
+    for item in coordinator.equipment:
+        wanted += [(description, item) for description in EQUIPMENT_SENSORS[item.kind]]
     async_add_entities(
-        [
-            *(KsemSensor(coordinator, description) for description in SENSORS),
-            KsemChargeModeSensor(coordinator, CHARGE_MODE),
-        ]
+        KsemSensor(coordinator, description, item)
+        for description, item in wanted
+        if (f"{item.key}_" if item else "") + description.key in coordinator.data
     )
 
 
 class KsemSensor(KsemEntity, SensorEntity):
-    """A numeric value of the KSEM."""
+    """A value of the KSEM or of equipment connected to it."""
 
     @property
-    def native_value(self) -> float | int | None:
+    def native_value(self) -> float | int | str | None:
         """Return the current value."""
-        return self.coordinator.data.get(self.entity_description.key)
-
-
-class KsemChargeModeSensor(KsemEntity, SensorEntity):
-    """Active charging mode of the wallbox."""
-
-    @property
-    def native_value(self) -> str | None:
-        """Return the mode name."""
-        return CHARGE_MODES.get(self.coordinator.data.get(self.entity_description.key))
+        value = self.coordinator.data.get(self._key)
+        if isinstance(self.entity_description, KsemEnumDescription):
+            return self.entity_description.states.get(value)
+        return value

@@ -166,6 +166,113 @@
           "solar_pure": "Solar Pure",
           "solar_plus": "Solar Plus"
         }
+      },
+      "reactive_energy_import": {
+        "name": "Reactive energy import"
+      },
+      "reactive_energy_import_phase": {
+        "name": "Reactive energy import {phase}"
+      },
+      "reactive_energy_export": {
+        "name": "Reactive energy export"
+      },
+      "reactive_energy_export_phase": {
+        "name": "Reactive energy export {phase}"
+      },
+      "apparent_energy_import": {
+        "name": "Apparent energy import"
+      },
+      "apparent_energy_import_phase": {
+        "name": "Apparent energy import {phase}"
+      },
+      "apparent_energy_export": {
+        "name": "Apparent energy export"
+      },
+      "apparent_energy_export_phase": {
+        "name": "Apparent energy export {phase}"
+      },
+      "sub_power_import": {
+        "name": "Power +"
+      },
+      "sub_power_export": {
+        "name": "Power −"
+      },
+      "sub_energy_import": {
+        "name": "Energy +"
+      },
+      "sub_energy_export": {
+        "name": "Energy −"
+      },
+      "sub_apparent_power_import": {
+        "name": "Apparent power +"
+      },
+      "sub_apparent_power_export": {
+        "name": "Apparent power −"
+      },
+      "sub_apparent_energy_import": {
+        "name": "Apparent energy +"
+      },
+      "sub_apparent_energy_export": {
+        "name": "Apparent energy −"
+      },
+      "sub_current": {
+        "name": "Current"
+      },
+      "sub_voltage": {
+        "name": "Voltage"
+      },
+      "sub_power_factor": {
+        "name": "Power factor"
+      },
+      "wb_power": {
+        "name": "Charging power"
+      },
+      "wb_session_energy": {
+        "name": "Session energy"
+      },
+      "wb_session_duration": {
+        "name": "Session duration"
+      },
+      "wb_max_current": {
+        "name": "Maximum charging current"
+      },
+      "wb_error_code": {
+        "name": "Error code"
+      },
+      "wb_current_phase": {
+        "name": "Charging current {phase}"
+      },
+      "wb_current_limit_phase": {
+        "name": "Charging current limit {phase}"
+      },
+      "sub_class": {
+        "name": "Type",
+        "state": {
+          "consumer": "Consumer",
+          "producer": "Producer",
+          "hybrid": "Consumer and producer"
+        }
+      },
+      "wb_status": {
+        "name": "Status",
+        "state": {
+          "no_vehicle": "No vehicle",
+          "finished_released": "Finished, charging released",
+          "finished_not_released": "Finished, charging not released",
+          "charging": "Charging",
+          "probing": "Probing",
+          "paused_by_control": "Paused by control",
+          "paused_externally": "Paused externally",
+          "paused_manually": "Paused manually",
+          "waiting_to_charge": "Waiting to charge",
+          "waiting_to_probe": "Waiting to probe",
+          "locked": "Locked",
+          "evse_error": "Charging station error",
+          "communication_error": "Communication error",
+          "control_error": "Internal control error",
+          "paused": "Paused",
+          "error": "Error"
+        }
       }
     }
   }
