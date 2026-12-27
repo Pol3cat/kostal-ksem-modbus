@@ -1,4 +1,6 @@
 {
   "name": "KOSTAL Smart Energy Meter (Modbus)",
-  "homeassistant": "2026.1.0"
+  "homeassistant": "2026.1.0",
+  "zip_release": true,
+  "filename": "kostal_ksem_modbus.zip"
 }

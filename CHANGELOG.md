@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.2.1
+
+- Die Installation läuft jetzt über eine ZIP-Datei am Release. Dadurch zählt GitHub die Downloads. An den Funktionen ändert sich nichts.
+
 ## 0.2.0
 
 - Erkennt Wallboxen, Gruppen und zusätzliche Stromsensoren und legt sie als eigene Geräte an (bisher nur simuliert getestet).

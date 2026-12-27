@@ -1,0 +1,26 @@
+name: Release
+# Start by hand: Actions > Release > Run workflow.
+# Takes the version from manifest.json and the text from CHANGELOG.md.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          domain=custom_components/kostal_ksem_modbus
+          version=$(jq -r .version "$domain/manifest.json")
+          awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
+          # The Marketplace and HACS unpack this file into the integration's folder.
+          (cd "$domain" && zip -qr "$GITHUB_WORKSPACE/kostal_ksem_modbus.zip" .)
+          gh release create "v$version" kostal_ksem_modbus.zip \
+            --target "$GITHUB_SHA" --title "v$version" --notes-file notes.md

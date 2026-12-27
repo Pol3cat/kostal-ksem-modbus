@@ -4,6 +4,7 @@
 
 [![Marketplace: Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Validate](https://github.com/Pol3cat/kostal-ksem-modbus/actions/workflows/validate.yml/badge.svg)](https://github.com/Pol3cat/kostal-ksem-modbus/actions/workflows/validate.yml)
+[![Downloads](https://img.shields.io/github/downloads/Pol3cat/kostal-ksem-modbus/total.svg)](https://github.com/Pol3cat/kostal-ksem-modbus/releases)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
 
 Liest den KOSTAL Smart Energy Meter (KSEM) lokal über Modbus TCP aus, ohne Cloud und ohne YAML. Die Integration liest nur und schreibt nichts ins Gerät.
