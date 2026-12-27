@@ -1,0 +1,38 @@
+"""Binary sensors."""
+
+from __future__ import annotations
+
+from homeassistant.components.binary_sensor import (
+    BinarySensorEntity,
+    BinarySensorEntityDescription,
+)
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from .coordinator import KsemConfigEntry
+from .entity import KsemEntity
+
+PARALLEL_UPDATES = 0
+
+CURTAILMENT = BinarySensorEntityDescription(
+    key="curtailment_active", translation_key="curtailment_active"
+)
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: KsemConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up binary sensors."""
+    async_add_entities([KsemBinarySensor(entry.runtime_data, CURTAILMENT)])
+
+
+class KsemBinarySensor(KsemEntity, BinarySensorEntity):
+    """A yes/no value of the KSEM."""
+
+    @property
+    def is_on(self) -> bool | None:
+        """Return True for any non-zero register value."""
+        value = self.coordinator.data.get(self.entity_description.key)
+        return None if value is None else bool(value)

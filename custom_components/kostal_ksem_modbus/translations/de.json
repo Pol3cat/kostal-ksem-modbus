@@ -1,0 +1,172 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KSEM verbinden",
+        "description": "Im KSEM muss unter den Modbus-Einstellungen „TCP Slave“ aktiviert sein.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus-Geräteadresse (Unit-ID)"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus-Geräteadresse (Unit-ID)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung. Prüfe die IP-Adresse und ob „TCP Slave“ im KSEM aktiviert ist.",
+      "modbus_error": "Das Gerät antwortet, liefert aber keine KSEM-Messwerte. Prüfe die Unit-ID."
+    },
+    "abort": {
+      "already_configured": "Dieser KSEM ist bereits eingerichtet.",
+      "reconfigure_successful": "Verbindung geändert.",
+      "unique_id_mismatch": "Unter dieser Adresse antwortet ein anderer KSEM."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrage",
+        "data": {
+          "scan_interval": "Abfrageintervall in Sekunden"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "curtailment_active": {
+        "name": "Abregelung aktiv"
+      }
+    },
+    "sensor": {
+      "active_power": {
+        "name": "Netzleistung"
+      },
+      "active_power_phase": {
+        "name": "Netzleistung {phase}"
+      },
+      "active_power_import": {
+        "name": "Netzbezug Leistung"
+      },
+      "active_power_import_phase": {
+        "name": "Netzbezug Leistung {phase}"
+      },
+      "active_power_export": {
+        "name": "Netzeinspeisung Leistung"
+      },
+      "active_power_export_phase": {
+        "name": "Netzeinspeisung Leistung {phase}"
+      },
+      "active_energy_import": {
+        "name": "Netzbezug Energie"
+      },
+      "active_energy_import_phase": {
+        "name": "Netzbezug Energie {phase}"
+      },
+      "active_energy_export": {
+        "name": "Netzeinspeisung Energie"
+      },
+      "active_energy_export_phase": {
+        "name": "Netzeinspeisung Energie {phase}"
+      },
+      "frequency": {
+        "name": "Netzfrequenz"
+      },
+      "power_factor": {
+        "name": "Leistungsfaktor"
+      },
+      "power_factor_phase": {
+        "name": "Leistungsfaktor {phase}"
+      },
+      "reactive_power_import": {
+        "name": "Blindleistung Bezug"
+      },
+      "reactive_power_import_phase": {
+        "name": "Blindleistung Bezug {phase}"
+      },
+      "reactive_power_export": {
+        "name": "Blindleistung Einspeisung"
+      },
+      "reactive_power_export_phase": {
+        "name": "Blindleistung Einspeisung {phase}"
+      },
+      "apparent_power_import": {
+        "name": "Scheinleistung Bezug"
+      },
+      "apparent_power_import_phase": {
+        "name": "Scheinleistung Bezug {phase}"
+      },
+      "apparent_power_export": {
+        "name": "Scheinleistung Einspeisung"
+      },
+      "apparent_power_export_phase": {
+        "name": "Scheinleistung Einspeisung {phase}"
+      },
+      "voltage_phase": {
+        "name": "Spannung {phase}"
+      },
+      "current_phase": {
+        "name": "Strom {phase}"
+      },
+      "flow_home_power": {
+        "name": "Hausverbrauch"
+      },
+      "flow_pv_power": {
+        "name": "PV-Leistung DC"
+      },
+      "flow_inverter_ac_power": {
+        "name": "Wechselrichter Leistung AC"
+      },
+      "flow_battery_power": {
+        "name": "Batterieleistung"
+      },
+      "flow_battery_soc": {
+        "name": "Batterie Ladestand"
+      },
+      "flow_home_from_pv": {
+        "name": "Hausverbrauch aus PV"
+      },
+      "flow_home_from_battery": {
+        "name": "Hausverbrauch aus Batterie"
+      },
+      "flow_home_from_grid": {
+        "name": "Hausverbrauch aus Netz"
+      },
+      "flow_grid_power": {
+        "name": "Netzleistung Energiemanager"
+      },
+      "inverter_control_power": {
+        "name": "Wechselrichter Regelvorgabe"
+      },
+      "wallbox_power": {
+        "name": "Wallbox Ladeleistung"
+      },
+      "wallbox_from_pv": {
+        "name": "Wallbox aus PV"
+      },
+      "wallbox_from_battery": {
+        "name": "Wallbox aus Batterie"
+      },
+      "wallbox_from_grid": {
+        "name": "Wallbox aus Netz"
+      },
+      "charge_mode": {
+        "name": "Wallbox Lademodus",
+        "state": {
+          "none": "Keine Komfortfunktion",
+          "lock": "Lock",
+          "power": "Power",
+          "solar_pure": "Solar Pure",
+          "solar_plus": "Solar Plus"
+        }
+      }
+    }
+  }
+}

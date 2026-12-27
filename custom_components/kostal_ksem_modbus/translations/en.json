@@ -1,0 +1,172 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect KSEM",
+        "description": "\"TCP Slave\" must be enabled in the Modbus settings of the KSEM.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "unit_id": "Modbus unit ID"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "unit_id": "Modbus unit ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Check the IP address and that \"TCP Slave\" is enabled in the KSEM.",
+      "modbus_error": "The device answers but provides no KSEM values. Check the unit ID."
+    },
+    "abort": {
+      "already_configured": "This KSEM is already configured.",
+      "reconfigure_successful": "Connection changed.",
+      "unique_id_mismatch": "A different KSEM answers at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "scan_interval": "Polling interval in seconds"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "curtailment_active": {
+        "name": "Curtailment active"
+      }
+    },
+    "sensor": {
+      "active_power": {
+        "name": "Grid power"
+      },
+      "active_power_phase": {
+        "name": "Grid power {phase}"
+      },
+      "active_power_import": {
+        "name": "Grid import power"
+      },
+      "active_power_import_phase": {
+        "name": "Grid import power {phase}"
+      },
+      "active_power_export": {
+        "name": "Grid export power"
+      },
+      "active_power_export_phase": {
+        "name": "Grid export power {phase}"
+      },
+      "active_energy_import": {
+        "name": "Grid import energy"
+      },
+      "active_energy_import_phase": {
+        "name": "Grid import energy {phase}"
+      },
+      "active_energy_export": {
+        "name": "Grid export energy"
+      },
+      "active_energy_export_phase": {
+        "name": "Grid export energy {phase}"
+      },
+      "frequency": {
+        "name": "Grid frequency"
+      },
+      "power_factor": {
+        "name": "Power factor"
+      },
+      "power_factor_phase": {
+        "name": "Power factor {phase}"
+      },
+      "reactive_power_import": {
+        "name": "Reactive power import"
+      },
+      "reactive_power_import_phase": {
+        "name": "Reactive power import {phase}"
+      },
+      "reactive_power_export": {
+        "name": "Reactive power export"
+      },
+      "reactive_power_export_phase": {
+        "name": "Reactive power export {phase}"
+      },
+      "apparent_power_import": {
+        "name": "Apparent power import"
+      },
+      "apparent_power_import_phase": {
+        "name": "Apparent power import {phase}"
+      },
+      "apparent_power_export": {
+        "name": "Apparent power export"
+      },
+      "apparent_power_export_phase": {
+        "name": "Apparent power export {phase}"
+      },
+      "voltage_phase": {
+        "name": "Voltage {phase}"
+      },
+      "current_phase": {
+        "name": "Current {phase}"
+      },
+      "flow_home_power": {
+        "name": "Home consumption"
+      },
+      "flow_pv_power": {
+        "name": "PV power DC"
+      },
+      "flow_inverter_ac_power": {
+        "name": "Inverter power AC"
+      },
+      "flow_battery_power": {
+        "name": "Battery power"
+      },
+      "flow_battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "flow_home_from_pv": {
+        "name": "Home consumption from PV"
+      },
+      "flow_home_from_battery": {
+        "name": "Home consumption from battery"
+      },
+      "flow_home_from_grid": {
+        "name": "Home consumption from grid"
+      },
+      "flow_grid_power": {
+        "name": "Grid power energy manager"
+      },
+      "inverter_control_power": {
+        "name": "Inverter control value"
+      },
+      "wallbox_power": {
+        "name": "Wallbox charging power"
+      },
+      "wallbox_from_pv": {
+        "name": "Wallbox from PV"
+      },
+      "wallbox_from_battery": {
+        "name": "Wallbox from battery"
+      },
+      "wallbox_from_grid": {
+        "name": "Wallbox from grid"
+      },
+      "charge_mode": {
+        "name": "Wallbox charge mode",
+        "state": {
+          "none": "No comfort function",
+          "lock": "Lock",
+          "power": "Power",
+          "solar_pure": "Solar Pure",
+          "solar_plus": "Solar Plus"
+        }
+      }
+    }
+  }
+}
